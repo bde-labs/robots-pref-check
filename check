@@ -1,0 +1,12 @@
+cd "$(dirname "$0")" || exit 1
+export PYTHONDONTWRITEBYTECODE=1
+set -e
+python3 -B -m unittest discover -s tests -p "test_*.py" -v
+python3 -B -m robots_pref_check --vocab 08 samples/clean_case.json
+status=0
+python3 -B -m robots_pref_check --vocab 08 samples/bad_case.json || status=$?
+[ "$status" -eq 1 ] || exit 1
+if find . -type d -name __pycache__ -print | grep -q .; then
+    echo 'Unexpected __pycache__ directory' >&2
+    exit 1
+fi

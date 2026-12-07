@@ -1,0 +1,34 @@
+{
+  "robots": {
+    "status": 200,
+    "body": "User-agent: *\nDisallow: /never/\nContent-Usage: /ai-ok/ train-ai=y, search=y\nAllow: /\n\nSitemap: https://example.invalid/sitemap.xml\n"
+  },
+  "queries": [
+    {
+      "token": "OtherBot",
+      "path": "bad"
+    }
+  ],
+  "stated": [
+    {
+      "token": "OtherBot",
+      "path": "/never/test",
+      "group": "*",
+      "crawl": false,
+      "matched_rule": "disallow:/never/",
+      "prefs": null
+    },
+    {
+      "token": "OtherBot",
+      "path": "/ai-ok/test",
+      "group": "*",
+      "crawl": true,
+      "matched_rule": "allow:/",
+      "prefs": {
+        "train-ai": "y",
+        "ai-use": "unknown",
+        "search": "y"
+      }
+    }
+  ]
+}
